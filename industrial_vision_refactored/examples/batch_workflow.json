@@ -1,0 +1,65 @@
+{
+  "version": "2.2",
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "BatchReadImages",
+      "position": {"x": 360, "y": 220},
+      "params": {
+        "folder_path": "samples/batch",
+        "recursive": "YES",
+        "extensions": ".jpg,.jpeg,.png,.bmp,.tif,.tiff,.webp",
+        "max_images": 0,
+        "continue_on_error": "YES"
+      },
+      "collapsed": false,
+      "color": "#8d9298"
+    },
+    {
+      "id": "n2",
+      "type": "ColorConvert",
+      "position": {"x": 780, "y": 220},
+      "params": {"mode": "GRAY"},
+      "collapsed": false,
+      "color": "#8d9298"
+    },
+    {
+      "id": "n3",
+      "type": "MeanBrightness",
+      "position": {"x": 1200, "y": 220},
+      "params": {},
+      "collapsed": false,
+      "color": "#8d9298"
+    },
+    {
+      "id": "n4",
+      "type": "FindContours",
+      "position": {"x": 1620, "y": 220},
+      "params": {"threshold": 127, "min_area": 20},
+      "collapsed": false,
+      "color": "#8d9298"
+    },
+    {
+      "id": "n5",
+      "type": "SaveBatchResults",
+      "position": {"x": 2040, "y": 220},
+      "params": {
+        "output_dir": "batch_outputs",
+        "save_images": "YES",
+        "image_format": "SOURCE",
+        "filename_suffix": "_result",
+        "preserve_structure": "YES",
+        "write_csv": "YES",
+        "csv_filename": "results.csv"
+      },
+      "collapsed": false,
+      "color": "#8d9298"
+    }
+  ],
+  "edges": [
+    {"id": "e1", "source": "n1", "sourceHandle": "out", "target": "n2", "targetHandle": "in"},
+    {"id": "e2", "source": "n2", "sourceHandle": "out", "target": "n3", "targetHandle": "in"},
+    {"id": "e3", "source": "n3", "sourceHandle": "out", "target": "n4", "targetHandle": "in"},
+    {"id": "e4", "source": "n4", "sourceHandle": "out", "target": "n5", "targetHandle": "in"}
+  ]
+}
